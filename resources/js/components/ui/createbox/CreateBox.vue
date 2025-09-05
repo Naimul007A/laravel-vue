@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardAction } from '@/componen
 import Button from '@/components/ui/button/Button.vue'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
+import { FileUpload } from '@/components/ui/file-upload'
 import type { CreateBoxProps } from '@/components/ui/createbox'
 import {
     Select,
@@ -32,6 +33,7 @@ const props = withDefaults(defineProps<CreateBoxProps>(), {
 
 const emit = defineEmits<{
     (e: 'submit'): void
+    (e: 'files-changed', file: File[]): void
 }>()
 
 const slots = useSlots()
@@ -101,6 +103,13 @@ const getError = (key: string) => {
                                                     :checked="(form as any)?.[field.key]"
                                                     @change="(e: any) => ((form as any)[field.key] = !!e?.target?.checked)"
                                                     v-bind="{ ...(field.props || {}) }" :required="field.required" />
+                                            </FormControl>
+                                        </template>
+                                        <template v-else-if="field.type === 'file'">
+                                            <FormControl>
+                                                <FileUpload :id="field.key" :multiple="field.multiple"
+                                                    :required="field.required"
+                                                    @filesChanged="$emit('files-changed', $event)" />
                                             </FormControl>
                                         </template>
 

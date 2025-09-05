@@ -9,6 +9,7 @@ export type FieldType =
     | 'date'
     | 'datetime-local'
     | 'time'
+    | 'file'
 
 export interface SelectOption<T = string | number | boolean> {
     label: string
@@ -25,6 +26,7 @@ export interface FieldDefinition<TValue = any> {
     props?: Record<string, any>
     defaultValue?: TValue
     show_type?: string
+    multiple?: boolean
     // Layout controls
     wrapperClass?: string
     fullWidth?: boolean
